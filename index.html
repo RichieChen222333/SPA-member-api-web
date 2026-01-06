@@ -794,6 +794,7 @@
     <script src="js/wow.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
     <script>
+        const API_URL = 'https://flask-api-render-0x2u.onrender.com';
         // wowjs 初始化
         new WOW().init();
 
@@ -864,7 +865,7 @@
                         let username = $(this).val();
 
                         //傳遞至後端驗證帳號是否已存在
-                        axios.post('http://127.0.0.1:5000/api/checkuni', {
+                        axios.post(`${API_URL}/api/checkuni`, {
                             username: username
                         })
                             .then(function (response) {
@@ -932,38 +933,14 @@
             //按鈕監聽 #r-btn-ok
             $("#r-btn-ok").on("click", function () {
                 if (flag_r_username && flag_r_password && flag_r_retype_password) {
-                    //傳遞至後端執行註冊
-                    //整理傳遞給後端的json格式資料
-
-                    //方法 一
-                    // let jsonDATA = {};
-                    // jsonDATA["username"] = $("#r-username").val();
-                    // jsonDATA["password"] = $("#r-password").val();
-                    // console.log(JSON.stringify(jsonDATA));
-
-                    // axios.post('http://127.0.0.1:5000/api/register', JSON.stringify(jsonDATA),
-                    //     {
-                    //         headers: {
-                    //             'Content-Type': 'application/json'
-                    //         }
-                    //     })
-                    //     .then(function (response) {
-                    //         console.log(response);
-                    //     })
-                    //     .catch(function (error) {
-                    //         console.log(error);
-                    //     })
-                    //     .finally(function () {
-                    //         // always executed
-                    //     });
-
+                    
                     //方法 二
                     let jsonDATA = {
                         username: $("#r-username").val(),
                         password: $("#r-password").val()
                     }
 
-                    axios.post('http://127.0.0.1:5000/api/register', jsonDATA)
+                    axios.post(`${API_URL}/api/register`, jsonDATA)
                         .then(function (response) {
                             console.log(response);
                             if (response.request.status == 200) {
@@ -1031,7 +1008,7 @@
             $("#l-btn-ok").on("click", function () {
                 if (flag_l_username && flag_l_password) {
                     //傳遞至後端執行登入驗證
-                    axios.post('http://127.0.0.1:5000/api/login', {
+                    axios.post(`${API_URL}/api/login`, {
                         username: $("#l-username").val(),
                         password: $("#l-password").val()
                     })
@@ -1132,7 +1109,7 @@
                 console.log("沒有token!");
             }
 
-            axios.get('http://127.0.0.1:5000/api/me', {
+            axios.get(`${API_URL}/api/me`, {
                 headers: { Authorization: `Bearer ${token}` }
             })
                 .then(function (response) {
